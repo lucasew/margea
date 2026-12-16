@@ -9,14 +9,7 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-  integrations: [
-    react({
-      babel: {
-        plugins: ['babel-plugin-relay'],
-      },
-    }),
-    sentry(),
-  ],
+  integrations: [react(), sentry()],
   adapter: vercel(),
   output: 'server',
   env: {
