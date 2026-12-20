@@ -1,4 +1,4 @@
-import { parse, serialize } from 'cookie';
+import { parseCookie, stringifySetCookie } from 'cookie';
 import { SignJWT, type JWTPayload } from 'jose';
 
 /** Session cookie / JWT TTL: 7 days. */
@@ -14,7 +14,7 @@ type SameSite = 'strict' | 'lax';
 export function parseRequestCookies(
   request: Request,
 ): Record<string, string | undefined> {
-  return parse(request.headers.get('cookie') || '');
+  return parseCookie(request.headers.get('cookie') || '');
 }
 
 /**
@@ -30,7 +30,9 @@ function serializeAuthCookie(
     maxAge,
   }: { isHttps: boolean; sameSite: SameSite; maxAge: number },
 ): string {
-  return serialize(name, value, {
+  return stringifySetCookie({
+    name,
+    value,
     httpOnly: true,
     path: '/',
     sameSite,
