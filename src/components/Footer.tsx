@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
+const currentYear = new Date().getFullYear();
+
 export function Footer() {
   const { t } = useTranslation();
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer-bar">
